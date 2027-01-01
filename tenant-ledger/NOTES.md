@@ -1,0 +1,9 @@
+- Implemented tenant-scoped transactions, balances, monthly summaries, bulk import, reversals, and audit events.
+- Amounts use integer minor units to avoid floating-point money errors; currencies are kept separate.
+- A database uniqueness constraint prevents duplicate external IDs within a firm.
+- Reversals append a new transaction; original ledger rows are not edited or deleted.
+- Tenant isolation is enforced in every query using `firm_id`.
+- `X-Firm-ID` is a challenge/demo tenant selector, not production authentication; derive it from verified identity in production.
+- Bulk import validates each row independently; malformed and duplicate rows are reported while valid rows are committed.
+- SQLite is suitable for the take-home; PostgreSQL is preferred for production concurrency and operational scale.
+- At 100× load, add migrations, connection pooling, pagination, partitioning/summary tables, monitoring, and load tests.
